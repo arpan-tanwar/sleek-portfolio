@@ -2,7 +2,9 @@ import CSS from '@/components/technologies/CSS';
 import Drupal from '@/components/technologies/Drupal';
 import Figma from '@/components/technologies/Figma';
 import Gemini from '@/components/technologies/Gemini';
+import Github from '@/components/technologies/Github';
 import Html from '@/components/technologies/Html';
+import Java from '@/components/technologies/Java';
 import JavaScript from '@/components/technologies/JavaScript';
 import Python from '@/components/technologies/Python';
 
@@ -59,6 +61,44 @@ export const experiences: Experience[] = [
   {
     isCurrent: false,
     company: 'University of Windsor',
+    position: 'Teaching Assistant',
+    location: 'Windsor, ON',
+    image: '/company/uwindsor.png',
+    description: [
+      'Assisted in teaching Data Structures & Algorithms (COMP2540) to 2nd/3rd-year Computer Science students.',
+      'Conducted tutorial sessions and office hours, clarifying concepts such as arrays, linked lists, stacks, queues, trees, graphs, recursion, sorting, and hashing.',
+      'Reviewed and graded assignments, coding projects, and exams, providing constructive feedback to improve student understanding.',
+    ],
+    startDate: 'September 2024',
+    endDate: 'December 2024',
+    technologies: [
+      {
+        name: 'Java',
+        href: 'https://java.com/',
+        icon: <Java />,
+      },
+      {
+        name: 'Python',
+        href: 'https://python.org/',
+        icon: <Python />,
+      },
+      {
+        name: 'JavaScript',
+        href: 'https://javascript.com/',
+        icon: <JavaScript />,
+      },
+      {
+        name: 'Github',
+        href: 'https://github.com/',
+        icon: <Github />,
+      },
+    ],
+    website: 'https://uwindsor.ca',
+    github: 'https://github.com/uwindsorcss',
+  },
+  {
+    isCurrent: false,
+    company: 'University of Windsor',
     position: 'Web Developer',
     location: 'Windsor, ON',
     image: '/company/uwindsor.png',
@@ -73,7 +113,7 @@ export const experiences: Experience[] = [
       {
         name: 'Drupal',
         href: 'https://drupal.org/',
-        icon: <Drupal />, // Using TypeScript icon as placeholder for Drupal
+        icon: <Drupal />,
       },
       {
         name: 'CSS',
