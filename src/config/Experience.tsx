@@ -32,33 +32,6 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
-    isCurrent: true,
-    company: 'Invisible Tech',
-    position: 'STEM AI Data Trainer (Freelance)',
-    location: 'Remote, Canada',
-    image: '/company/invisible-tech.png',
-    description: [
-      'Curated STEM datasets and rubric-based evaluations for LLMs; implemented checks to verify math / code output and prevent regressions.',
-      'Surfaced insights that guided prompt/data updates and improved model behavior.',
-    ],
-    startDate: 'Jul 2025',
-    endDate: 'Present',
-    technologies: [
-      {
-        name: 'Python',
-        href: 'https://python.org/',
-        icon: <Python />, // Using TypeScript icon as placeholder for Python
-      },
-      {
-        name: 'Gemini',
-        href: 'https://gemini.google.com/',
-        icon: <Gemini />, // Using TypeScript icon as placeholder for Gemini
-      },
-    ],
-    website: 'https://invisibletech.ai/',
-    github: 'https://github.com/invisible-tech',
-  },
-  {
     isCurrent: false,
     company: 'University of Windsor',
     position: 'Teaching Assistant',
@@ -98,7 +71,7 @@ export const experiences: Experience[] = [
   },
   {
     isCurrent: false,
-    company: 'University of Windsor',
+    company: 'University of Windsor(Service Hub)',
     position: 'Web Developer',
     location: 'Windsor, ON',
     image: '/company/uwindsor.png',
@@ -133,6 +106,33 @@ export const experiences: Experience[] = [
     ],
     website: 'https://uwindsor.ca',
     github: 'https://github.com/uwindsorcss',
+  },
+  {
+    isCurrent: true,
+    company: 'Invisible Tech',
+    position: 'STEM AI Data Trainer (Freelance)',
+    location: 'Remote, Canada',
+    image: '/company/invisible-tech.png',
+    description: [
+      'Curated STEM datasets and rubric-based evaluations for LLMs; implemented checks to verify math / code output and prevent regressions.',
+      'Surfaced insights that guided prompt/data updates and improved model behavior.',
+    ],
+    startDate: 'Jul 2025',
+    endDate: 'Present',
+    technologies: [
+      {
+        name: 'Python',
+        href: 'https://python.org/',
+        icon: <Python />,
+      },
+      {
+        name: 'Gemini',
+        href: 'https://gemini.google.com/',
+        icon: <Gemini />,
+      },
+    ],
+    website: 'https://invisibletech.ai/',
+    github: 'https://github.com/invisible-tech',
   },
   {
     isCurrent: false,
