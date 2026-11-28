@@ -32,10 +32,8 @@ const initialMessages: Message[] = [
     id: 1,
     text: "Hello! I'm Arpan's Portfolio Assistant. How can I help you?",
     sender: 'bot',
-    timestamp: new Date().toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit',
-    }),
+    // Filled in after mount: a time chosen at build time would not match the client.
+    timestamp: '',
   },
 ];
 
@@ -43,6 +41,18 @@ const ChatBubble: React.FC = () => {
   const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [newMessage, setNewMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const timestamp = new Date().toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+    setMessages((previous) =>
+      previous.map((message, index) =>
+        index === 0 ? { ...message, timestamp } : message,
+      ),
+    );
+  }, []);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to bottom when new messages are added
