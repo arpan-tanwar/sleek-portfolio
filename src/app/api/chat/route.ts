@@ -8,7 +8,12 @@ const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
 const RATE_LIMIT_WINDOW = 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 20;
 
-const GEMINI_MODEL = 'gemini-3.8-flash';
+// Tried in order: a free model that is overloaded or out of quota is skipped.
+const GEMINI_MODELS = [
+  'gemini-3.6-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-flash-lite-latest',
+];
 
 const chatSchema = z.object({
   message: z.string().min(1).max(500),
@@ -124,16 +129,22 @@ export async function POST(request: NextRequest) {
       },
     };
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse`;
-
-    const response = await fetch(geminiUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey,
-      },
-      body: JSON.stringify(requestBody),
-    });
+    let response!: Response;
+    for (const model of GEMINI_MODELS) {
+      response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-goog-api-key': apiKey,
+          },
+          body: JSON.stringify(requestBody),
+        },
+      );
+      if (response.ok) break;
+      console.error(`Gemini ${model} returned ${response.status}`);
+    }
 
     if (!response.ok) {
       throw new Error(`Gemini API error: ${response.status}`);
