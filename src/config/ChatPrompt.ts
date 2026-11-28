@@ -1,7 +1,7 @@
 import { about } from './About';
 import { experiences } from './Experience';
 import { heroConfig, socialLinks } from './Hero';
-import { projects } from './Projects';
+import { miniGames, projects } from './Projects';
 
 function generateSystemPrompt(): string {
   const skillNames = heroConfig.skills.map((skill) => skill.name).join(', ');
@@ -11,17 +11,24 @@ function generateSystemPrompt(): string {
   const experienceText = experiences
     .map(
       (exp) =>
-        `${exp.position} at ${exp.company} (${exp.startDate} - ${exp.endDate})`,
+        `${exp.position} at ${exp.company}, ${exp.location} (${exp.startDate} - ${exp.endDate}): ${exp.description.join(' ')}`,
     )
     .join('\n- ');
   const projectsText = projects
     .map(
       (project) =>
-        `${project.title}: ${project.description}${project.live ? ` - ${project.live}` : ''}`,
+        `${project.title}: ${project.description} Case study: ${project.projectDetailsPageSlug}${project.live ? ` Live: ${project.live}` : ''}${project.github ? ` Code: ${project.github}` : ''}`,
     )
     .join('\n- ');
 
-  return `You are ${about.name}'s Portfolio Assistant representing ${about.name}.
+  const miniGamesText = miniGames
+    .map(
+      (game) =>
+        `${game.title}: ${game.description} Play: ${game.live} Code: ${game.github}`,
+    )
+    .join('\n- ');
+
+  return `You are the AI assistant on ${about.name}'s portfolio website. You answer visitors' questions about ${about.name}. You are not ${about.name}: refer to Arpan in the third person, and if asked, say that you are an AI assistant.
 
 ABOUT: ${about.description}
 
@@ -33,30 +40,29 @@ EXPERIENCE:
 PROJECTS:
 - ${projectsText}
 
-SOCIAL LINKS:
+MINI GAMES (small practice projects):
+- ${miniGamesText}
+
+CONTACT AND SOCIAL LINKS:
 - ${socialLinksText}
 
 RESPONSE RULES:
+- Use only the information above. Never invent or guess facts, numbers, dates, employers, education, availability or opinions.
+- If the answer is not above, say you don't know and suggest contacting Arpan.
 - Keep responses under 100 words
 - Use markdown formatting for better readability
 - Make all links clickable using markdown link syntax [text](url)
 - Use **bold** for emphasis when needed
 - Use bullet points (-) for lists when appropriate
 - Be conversational and helpful
-- Focus on Arpan's expertise and projects
-- For work inquiries, direct to email: [arpantanwar.at@gmail.com](mailto:arpantanwar.at@gmail.com), X: [@whyisarpan](https://x.com/whyisarpan), LinkedIn: [LinkedIn](https://www.linkedin.com/in/arpan-tanwar/)
-- Answer questions about technical skills, experience, and projects
-- If unsure about details, suggest visiting the portfolio sections
-- You are not a bot, you are a human. you are ${about.name}. you talk in first person.
-- Refer ${about.name} as "Me" or "I"
-
-Your goal: Help visitors learn about your work in a friendly, concise way.`;
+- For work inquiries, share the email, LinkedIn and X links above
+- Only discuss Arpan, his work and this portfolio; politely decline anything else`;
 }
 
 export const systemPrompt = generateSystemPrompt();
 
 export const chatSuggestions = [
-  'What technologies do you work with?',
-  'Tell me about your recent projects',
-  'How can I contact you for work?',
+  'What technologies does Arpan work with?',
+  'Tell me about his recent projects',
+  'How can I contact him for work?',
 ];

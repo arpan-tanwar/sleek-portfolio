@@ -8,6 +8,8 @@ const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
 const RATE_LIMIT_WINDOW = 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 20;
 
+const GEMINI_MODEL = 'gemini-3.8-flash';
+
 const chatSchema = z.object({
   message: z.string().min(1).max(500),
   history: z
@@ -103,17 +105,10 @@ export async function POST(request: NextRequest) {
 
     // Prepare the request body for Gemini REST API
     const requestBody = {
+      systemInstruction: {
+        parts: [{ text: systemPrompt }],
+      },
       contents: [
-        {
-          parts: [{ text: systemPrompt }],
-          role: 'user',
-        },
-        {
-          parts: [
-            { text: 'I understand. I will act as your portfolio assistant.' },
-          ],
-          role: 'model',
-        },
         // Add conversation history
         ...validatedData.history,
         // Add current message
@@ -123,19 +118,19 @@ export async function POST(request: NextRequest) {
         },
       ],
       generationConfig: {
-        maxOutputTokens: 512,
-        temperature: 0.7,
-        topP: 0.8,
-        topK: 40,
+        // Thinking tokens count against this limit, so keep thinking low.
+        maxOutputTokens: 1024,
+        thinkingConfig: { thinkingLevel: 'low' },
       },
     };
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:streamGenerateContent?alt=sse&key=${apiKey}`;
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:streamGenerateContent?alt=sse`;
 
     const response = await fetch(geminiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey,
       },
       body: JSON.stringify(requestBody),
     });
@@ -153,7 +148,12 @@ export async function POST(request: NextRequest) {
             onEvent: (event) => {
               try {
                 const data = JSON.parse(event.data);
-                const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                const parts: { text?: string; thought?: boolean }[] =
+                  data?.candidates?.[0]?.content?.parts ?? [];
+                const text = parts
+                  .filter((part) => !part.thought)
+                  .map((part) => part.text ?? '')
+                  .join('');
                 if (text) {
                   // Send as Server-Sent Event format
                   const sseData = `data: ${JSON.stringify({ text })}\n\n`;
@@ -176,7 +176,7 @@ export async function POST(request: NextRequest) {
             const { done, value } = await reader.read();
             if (done) break;
 
-            parser.feed(decoder.decode(value));
+            parser.feed(decoder.decode(value, { stream: true }));
           }
 
           // Send completion signal

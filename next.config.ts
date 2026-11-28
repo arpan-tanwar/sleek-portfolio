@@ -1,6 +1,14 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // The mini games no longer have case study pages.
+  async redirects() {
+    return ['guess-my-number', 'pig-game'].map((slug) => ({
+      source: `/projects/${slug}`,
+      destination: '/projects#mini-games',
+      permanent: false,
+    }));
+  },
   images: {
     remotePatterns: [
       {

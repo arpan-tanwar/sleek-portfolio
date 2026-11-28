@@ -1,4 +1,5 @@
 import Container from '@/components/common/Container';
+import { MiniGames } from '@/components/projects/MiniGames';
 import { ProjectList } from '@/components/projects/ProjectList';
 import { Separator } from '@/components/ui/separator';
 import { projects } from '@/config/Projects';
@@ -52,6 +53,10 @@ export default function ProjectsPage() {
 
           <ProjectList projects={projects} />
         </div>
+
+        <Separator />
+
+        <MiniGames />
       </div>
     </Container>
   );

@@ -10,6 +10,10 @@ import { Button } from '../ui/button';
 export default function Blog() {
   const posts = getPublishedBlogPosts();
 
+  if (posts.length === 0) {
+    return null;
+  }
+
   return (
     <Container className="mt-20">
       <SectionHeading subHeading="Featured" heading="Blogs" />

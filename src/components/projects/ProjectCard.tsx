@@ -75,20 +75,22 @@ export function ProjectCard({ project }: ProjectCardProps) {
               {project.title}
             </h3>
             <div className="flex items-center gap-2">
-              <Tooltip>
-                <TooltipTrigger>
-                  <Link
-                    className="text-secondary flex size-6 items-center justify-center hover:text-primary transition-colors"
-                    href={project.link}
-                    target="_blank"
-                  >
-                    <Website />
-                  </Link>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>View Website</p>
-                </TooltipContent>
-              </Tooltip>
+              {project.live && (
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Link
+                      className="text-secondary flex size-6 items-center justify-center hover:text-primary transition-colors"
+                      href={project.link}
+                      target="_blank"
+                    >
+                      <Website />
+                    </Link>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>View Website</p>
+                  </TooltipContent>
+                </Tooltip>
+              )}
               <Tooltip>
                 <TooltipTrigger>
                   {project.github && (
@@ -151,7 +153,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             ) : (
               <>
                 <div className="size-2 rounded-full bg-red-500 animate-pulse" />
-                Building
+                {project.live ? 'Building' : 'Demo offline'}
               </>
             )}
           </div>

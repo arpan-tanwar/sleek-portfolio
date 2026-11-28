@@ -5,6 +5,7 @@ import { Separator } from '@/components/ui/separator';
 import { getAllTags, getPublishedBlogPosts } from '@/lib/blog';
 import { generateMetadata as getMetadata } from '@/config/Meta';
 import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { Robots } from 'next/dist/lib/metadata/types/metadata-types';
 
 export const generateMetadata = (): Metadata => {
@@ -28,6 +29,11 @@ export const generateMetadata = (): Metadata => {
 export default function BlogPage() {
   const posts = getPublishedBlogPosts();
   const tags = getAllTags();
+
+  // No published posts yet: serve a 404 rather than an empty blog.
+  if (posts.length === 0) {
+    notFound();
+  }
 
   return (
     <Container className="py-16">

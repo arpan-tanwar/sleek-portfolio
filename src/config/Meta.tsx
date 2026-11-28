@@ -12,8 +12,8 @@ export interface PageMeta {
 // Base site configuration
 export const siteConfig = {
   name: heroConfig.name,
-  title: 'Sleek Portfolio',
-  description: 'Sleek Portfolio by @whyisarpan',
+  title: about.name,
+  description: `Portfolio of ${about.name}`,
   url: process.env.NEXT_PUBLIC_URL || 'http://localhost:3000',
   ogImage: '/meta/opengraph-image.png',
   author: {
@@ -47,7 +47,6 @@ export const pageMetadata: Record<string, PageMeta> = {
       'web development',
       'projects',
     ],
-    ogImage: '/meta/hero.png',
     twitterCard: 'summary_large_image',
   },
 
@@ -73,7 +72,6 @@ export const pageMetadata: Record<string, PageMeta> = {
       'software developer',
       'employment history',
     ],
-    ogImage: '/meta/work.png',
     twitterCard: 'summary_large_image',
   },
 
@@ -89,7 +87,6 @@ export const pageMetadata: Record<string, PageMeta> = {
       'applications',
       'software',
     ],
-    ogImage: '/meta/projects.png',
     twitterCard: 'summary_large_image',
   },
 
@@ -105,7 +102,6 @@ export const pageMetadata: Record<string, PageMeta> = {
   //     'web development',
   //     'technical writing',
   //   ],
-  //   ogImage: '/meta/blogs.png',
   //   twitterCard: 'summary_large_image',
   // },
 
@@ -121,41 +117,6 @@ export const pageMetadata: Record<string, PageMeta> = {
       'qualifications',
       'download',
     ],
-    ogImage: '/meta/resume.png',
-    twitterCard: 'summary',
-  },
-
-  // Gears page
-  '/gears': {
-    title: 'Gears - My Setup & Tools',
-    description:
-      'Discover the tools, devices, and software I use to get my work done efficiently.',
-    keywords: [
-      'setup',
-      'tools',
-      'devices',
-      'software',
-      'productivity',
-      'development environment',
-    ],
-    ogImage: '/meta/gears.png',
-    twitterCard: 'summary_large_image',
-  },
-
-  // Setup page
-  '/setup': {
-    title: 'Setup Guide - VS Code Configuration',
-    description:
-      'Complete guide to setting up VS Code with my preferred configuration, extensions, and fonts for optimal development.',
-    keywords: [
-      'vscode',
-      'setup',
-      'configuration',
-      'extensions',
-      'development environment',
-      'guide',
-    ],
-    ogImage: '/meta/setup.png',
     twitterCard: 'summary_large_image',
   },
 };

@@ -1,14 +1,8 @@
-# Sleek Portfolio by ramxcodes
+# Arpan Tanwar - Portfolio
 
-A modern, responsive portfolio website built with Next.js 15, TypeScript, Tailwind CSS, and Shadcn UI. Features a blog system, project showcase, work experience timeline, and contact form with Telegram integration.
+My portfolio website, built with Next.js 15, TypeScript, Tailwind CSS and Shadcn UI. It has project case studies, a work experience timeline, an AI chat assistant and a contact form with Telegram integration.
 
-![Portfolio Preview](/public/meta/hero.png)
-
-## Deploy
-
-Click here to your portfolio template now:
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Framxcodes%2Fsleek-portfolio&env=TELEGRAM_BOT_TOKEN,TELEGRAM_CHAT_ID,GEMINI_API_KEY,NEXT_PUBLIC_URL,NEXT_PUBLIC_UMAMI_SRC,NEXT_PUBLIC_UMAMI_ID)
+Based on the [sleek-portfolio](https://github.com/ramxcodes/sleek-portfolio) template by Ramkrishna Swarnkar, used under the MIT License.
 
 ## Features
 
@@ -17,7 +11,7 @@ Click here to your portfolio template now:
 - **Shadcn UI** components
 - **Dark/Light** mode
 - **Responsive** design
-- **MDX** for blog posts and project details
+- **MDX** for project case studies and blog posts
 - **Contact Form** with Telegram integration
 - **SEO** optimized
 - **TypeScript** for type safety
@@ -75,7 +69,7 @@ NEXT_PUBLIC_UMAMI_ID="your-umami-website-id"
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/ramxcodes/sleek-portfolio.git
+   git clone https://github.com/arpan-tanwar/sleek-portfolio.git
    cd sleek-portfolio
    ```
 
@@ -109,14 +103,12 @@ The project uses configuration files in the `src/config` directory for easy cust
 - `Contact.tsx` - Contact form settings
 - `Experience.tsx` - Work experience details
 - `Footer.tsx` - Footer links and content
-- `Gears.tsx` - Setup/gear section
 - `Hero.tsx` - Hero section content
 - `Meta.tsx` - SEO and metadata
 - `Navbar.tsx` - Navigation links
 - `Projects.tsx` - Project showcase settings
 - `Quote.ts` - Random quotes configuration
 - `Resume.ts` - Resume section details
-- `Setup.tsx` - Development setup information
 - `cat.ts` - Enable disable the cat
 
 ## Adding New Technology Icons
@@ -137,9 +129,11 @@ export const NewTechIcon = () => {
 
 ### Blog Posts
 
-1. Create a new MDX file in `src/data/blog/`
-2. Add metadata and content following existing post structure
-3. Add blog thumbnail in `public/blog/`
+1. Create a new MDX file in `src/data/blog/` with `title`, `description`, `image`, `tags`, `date` and `isPublished` frontmatter
+2. Add the thumbnail in `public/blog/`
+3. Uncomment the blog entries in `src/config/Navbar.tsx` and `src/config/Meta.tsx`, and add `<Blog />` to `src/app/page.tsx`
+
+With no published posts, `/blog` returns a 404.
 
 ### Projects
 

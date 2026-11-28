@@ -1,0 +1,42 @@
+---
+title: 'Animathic'
+description: 'Turns natural-language math prompts into Manim animations by generating Python scene code with an LLM and rendering it.'
+image: '/project/animathic.png'
+technologies:
+  - 'TypeScript'
+  - 'React'
+  - 'Python'
+  - 'FastAPI'
+  - 'PostgreSQL'
+  - 'Manim'
+  - 'Docker'
+  - 'Tailwind CSS'
+github: 'https://github.com/arpan-tanwar/animathic'
+live: 'https://animathic.vercel.app/'
+timeline: 'May 2025 - present'
+role: 'Developer'
+status: 'in-progress'
+featured: true
+isPublished: true
+---
+
+## What it does
+
+You describe a mathematical idea in plain English. Animathic asks a language model to write a [Manim](https://www.manim.community/) scene for it, renders that Python code, and gives you back a video.
+
+## Versions
+
+The first version (2025) is the one in the public repository linked above. Version 2 is a rewrite whose repository is not public. The rest of this page describes version 2. The hosted site runs version 2 and shows sample renders; accounts are by invitation.
+
+## How version 2 works
+
+- **Queued jobs.** The FastAPI backend stores each request as a job in PostgreSQL. Jobs are claimed with `SELECT ... FOR UPDATE SKIP LOCKED`, and progress is streamed to the browser with server-sent events.
+- **Code generation.** Requests go through an ordered list of free-tier model providers, falling back to the next one when a provider is unavailable.
+- **Static check before running.** Generated code is parsed first. It is rejected if it imports anything outside an allowlist or uses banned operations such as file, network or process access.
+- **Isolated rendering.** Code that passes can run in a throwaway Vercel Sandbox with no network access, or in a local subprocess with a temporary working directory and resource limits.
+- **Repair loop.** When a render fails, the error is classified and sent back to the model with the failing code, for up to three attempts.
+- **Editable results.** Marked constants in the generated code become sliders, colour pickers and toggles in the web app, and the code can be edited directly.
+
+## Stack
+
+React, TypeScript, Vite and Tailwind CSS on the front end; Python, FastAPI and PostgreSQL on the back end, with Supabase for sign-in and video storage.

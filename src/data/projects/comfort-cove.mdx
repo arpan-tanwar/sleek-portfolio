@@ -1,0 +1,37 @@
+---
+title: 'Comfort Cove'
+description: 'A server-rendered, Airbnb-style app for listing places to stay, with accounts, reviews, image upload and maps.'
+image: '/project/comfort-cove.png'
+technologies:
+  - 'Node.js'
+  - 'Express'
+  - 'MongoDB'
+  - 'EJS'
+  - 'Passport.js'
+  - 'Cloudinary'
+  - 'Mapbox'
+github: 'https://github.com/arpan-tanwar/ComfortCove'
+live: ''
+timeline: 'August - September 2024'
+role: 'Developer'
+status: 'completed'
+featured: false
+isPublished: true
+---
+
+## What it does
+
+Visitors can browse listings and open one to see its details, reviews and location on a map. Signed-in users can add listings of their own and review others.
+
+## Features
+
+- Sign-up, login and logout with Passport.js, with sessions stored in MongoDB.
+- Create, edit and delete listings. The edit and delete buttons are shown to the listing's owner.
+- Image upload to Cloudinary through Multer.
+- Locations are geocoded with Mapbox when a listing is saved and shown on a map on its page.
+- Reviews with a one to five star rating. Only the author can delete a review, and deleting a listing removes its reviews.
+- Request validation with Joi, flash messages and a shared error page.
+
+## Structure
+
+An Express app split into routes, controllers, Mongoose models and middleware, with EJS views.

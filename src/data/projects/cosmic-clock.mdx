@@ -1,0 +1,44 @@
+---
+title: 'Cosmic Clock'
+description: 'A 3D solar system in the browser with a clock you can set to any date, planets you can visit, a guided tour and a quiz.'
+image: '/project/cosmic-clock.png'
+technologies:
+  - 'Next.js'
+  - 'JavaScript'
+  - 'Three.js'
+  - 'React Three Fiber'
+  - 'GSAP'
+  - 'Zustand'
+  - 'Tailwind CSS'
+github: 'https://github.com/arpan-tanwar/CosmicClock'
+live: 'https://space-cosmic-clock.vercel.app/'
+timeline: 'October 2024; version 1.1.0 in August 2026'
+role: 'Developer'
+team: 'Hackathon team (2024)'
+status: 'completed'
+featured: true
+isPublished: true
+---
+
+## What I built
+
+Cosmic Clock started as an entry for the [NASA Space Apps Challenge 2024](https://www.spaceappschallenge.org/nasa-space-apps-2024/). Version 1.1.0 turns the scene into something you can explore:
+
+- **A simulated clock.** Pause it, reverse it, change its speed or jump back to today.
+- **Planets on your birthday.** Pick a date and the planets glide to their approximate positions for that day, with a link to share it.
+- **Visiting worlds.** Select the Sun or a planet to fly to it and read its stats, facts and a link to NASA's page.
+- **Guided tour.** Eight stops, from the Sun to Pluto.
+- **More to find.** Moons, an asteroid belt, a comet, shooting stars, galaxies and star clusters.
+- **Cosmic Riddles.** A short quiz about the solar system.
+- **Ease of use.** Keyboard shortcuts, a help panel, first-run hints, reduced-motion support and saved audio mixer settings.
+
+## How it works
+
+- One module owns camera movement, so view changes, planet visits and the tour do not run competing animations.
+- The number of stars and asteroids and the cloud detail scale down on less capable devices.
+- A seeded random generator keeps the asteroid belt, galaxies and star clusters the same on every visit.
+- For the hackathon version, the scene was moved from a Vite React app to the Next.js App Router.
+
+## Credit
+
+Inspired by and built on [Solaris](https://github.com/wuhhh/solaris) by Huw Roberts.

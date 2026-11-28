@@ -1,5 +1,4 @@
 import CSS from '@/components/technologies/CSS';
-import CloudRun from '@/components/technologies/CloudRun';
 import Docker from '@/components/technologies/Docker';
 import ExpressJs from '@/components/technologies/ExpressJs';
 import FastAPI from '@/components/technologies/FastAPI';
@@ -9,9 +8,9 @@ import Mapbox from '@/components/technologies/Mapbox';
 import MongoDB from '@/components/technologies/MongoDB';
 import NextJs from '@/components/technologies/NextJs';
 import NodeJs from '@/components/technologies/NodeJs';
+import PostgreSQL from '@/components/technologies/PostgreSQL';
 import Python from '@/components/technologies/Python';
 import ReactIcon from '@/components/technologies/ReactIcon';
-import SQLite from '@/components/technologies/SQLite';
 import TailwindCss from '@/components/technologies/TailwindCss';
 import ThreeJs from '@/components/technologies/ThreeJs';
 import TypeScript from '@/components/technologies/TypeScript';
@@ -31,26 +30,25 @@ export const projects: Project[] = [
       { name: 'React', icon: <ReactIcon key="react" /> },
       { name: 'Tailwind', icon: <TailwindCss key="tailwindcss" /> },
       { name: 'FastAPI', icon: <FastAPI key="fastapi" /> },
-      { name: 'SQLite', icon: <SQLite key="sqlite" /> },
+      { name: 'PostgreSQL', icon: <PostgreSQL key="postgresql" /> },
       { name: 'Docker', icon: <Docker key="docker" /> },
-      { name: 'Cloud Run', icon: <CloudRun key="cloudrun" /> },
     ],
     github: 'https://github.com/arpan-tanwar/animathic',
     live: 'https://animathic.vercel.app/',
     details: true,
     projectDetailsPageSlug: '/projects/animathic',
-    isWorking: true,
+    isWorking: false, // set to true once the v2 API is deployed
   },
   {
-    title: 'Cosmic-Clock',
+    title: 'Cosmic Clock',
     description:
-      '3D interactive solar-system learning app for NASA Space Apps; implemented scene transitions and interactive controls to increase time-on-task for STEM concepts.',
+      '3D solar system with a clock you can set to any date, a guided tour and a quiz. Built on Solaris by Huw Roberts.',
     image: '/project/cosmic-clock.png',
     video: '', // Keeping video section as requested
     link: 'https://space-cosmic-clock.vercel.app/',
     technologies: [
       { name: 'Next.js', icon: <NextJs key="nextjs" /> },
-      { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
+      { name: 'JavaScript', icon: <JavaScript key="javascript" /> },
       { name: 'Three.js', icon: <ThreeJs key="threejs" /> },
       { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
     ],
@@ -63,10 +61,10 @@ export const projects: Project[] = [
   {
     title: 'Comfort Cove',
     description:
-      'Full-stack listings platform: authentication, CRUD listings, image upload, reviews, and interactive maps; deployed on Render with environment-based config.',
+      'Full-stack listings app: sign-up and login, create, edit and delete listings, image upload, reviews, and maps.',
     image: '/project/comfort-cove.png',
     video: '', // Keeping video section as requested
-    link: 'https://comfortcove-33pi.onrender.com/listings',
+    link: 'https://github.com/arpan-tanwar/ComfortCove',
     technologies: [
       { name: 'HTML', icon: <Html key="html" /> },
       { name: 'CSS', icon: <CSS key="css" /> },
@@ -77,45 +75,27 @@ export const projects: Project[] = [
       { name: 'Mapbox', icon: <Mapbox key="mapbox" /> },
     ],
     github: 'https://github.com/arpan-tanwar/ComfortCove',
-    live: 'https://comfortcove-33pi.onrender.com/listings',
+    // The Render demo (https://comfortcove-33pi.onrender.com/listings) is not
+    // working yet. Restore `live`, `link` and `isWorking` once it is back.
+    live: '',
     details: true,
     projectDetailsPageSlug: '/projects/comfort-cove',
-    isWorking: true,
+    isWorking: false,
   },
+];
+
+// Small practice projects. Listed on /projects without cards or case studies.
+export const miniGames = [
   {
     title: 'Guess My Number',
-    description:
-      'Guess My Number is a game where you guess a number and the computer guesses a number.',
-    image: '/project/guess-my-number.png',
-    video: '', // Keeping video section as requested
-    link: 'https://arpan-tanwar-guess-my-number.netlify.app/',
-    technologies: [
-      { name: 'HTML', icon: <Html key="html" /> },
-      { name: 'CSS', icon: <CSS key="css" /> },
-      { name: 'JavaScript', icon: <JavaScript key="javascript" /> },
-    ],
-    github: 'https://github.com/arpan-tanwar/guess-my-number',
+    description: 'Find the secret number between 1 and 20.',
     live: 'https://arpan-tanwar-guess-my-number.netlify.app/',
-    details: true,
-    projectDetailsPageSlug: '/projects/guess-my-number',
-    isWorking: true,
+    github: 'https://github.com/arpan-tanwar/guess-my-number',
   },
   {
     title: 'Pig Game',
-    description:
-      'Pig Game is a game where you roll a dice and you can hold or roll again.',
-    image: '/project/pig-game.png',
-    video: '', // Keeping video section as requested
-    link: 'https://arpan-tanwar-pig-game.netlify.app/',
-    technologies: [
-      { name: 'HTML', icon: <Html key="html" /> },
-      { name: 'CSS', icon: <CSS key="css" /> },
-      { name: 'JavaScript', icon: <JavaScript key="javascript" /> },
-    ],
-    github: 'https://github.com/arpan-tanwar/pig-game',
+    description: 'Two-player dice game, first to 100 wins.',
     live: 'https://arpan-tanwar-pig-game.netlify.app/',
-    details: true,
-    projectDetailsPageSlug: '/projects/pig-game',
-    isWorking: true,
+    github: 'https://github.com/arpan-tanwar/pig-game',
   },
 ];
