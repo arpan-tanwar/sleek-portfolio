@@ -31,11 +31,19 @@ export default function ResumePage() {
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
             My resume.
           </p>
+          <a
+            href={resumeConfig.url}
+            download
+            className="inline-block text-sm underline underline-offset-4"
+          >
+            Download PDF
+          </a>
         </div>
         <Separator />
         <div className="mx-auto max-w-2xl">
           <iframe
             src={resumeConfig.url}
+            title="Resume"
             className="w-full min-h-screen"
           ></iframe>
         </div>

@@ -37,7 +37,7 @@ export const projects: Project[] = [
     live: 'https://animathic.vercel.app/',
     details: true,
     projectDetailsPageSlug: '/projects/animathic',
-    isWorking: false, // set to true once the v2 API is deployed
+    isWorking: false, // the site shows samples only; set to true if the API is hosted
   },
   {
     title: 'Cosmic Clock',
