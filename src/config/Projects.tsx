@@ -64,7 +64,7 @@ export const projects: Project[] = [
       'Full-stack listings app: sign-up and login, create, edit and delete listings, image upload, reviews, and maps.',
     image: '/project/comfort-cove.png',
     video: '', // Keeping video section as requested
-    link: 'https://github.com/arpan-tanwar/ComfortCove',
+    link: 'https://comfortcove-33pi.onrender.com/listings',
     technologies: [
       { name: 'HTML', icon: <Html key="html" /> },
       { name: 'CSS', icon: <CSS key="css" /> },
@@ -75,12 +75,10 @@ export const projects: Project[] = [
       { name: 'Mapbox', icon: <Mapbox key="mapbox" /> },
     ],
     github: 'https://github.com/arpan-tanwar/ComfortCove',
-    // The Render demo (https://comfortcove-33pi.onrender.com/listings) is not
-    // working yet. Restore `live`, `link` and `isWorking` once it is back.
-    live: '',
+    live: 'https://comfortcove-33pi.onrender.com/listings',
     details: true,
     projectDetailsPageSlug: '/projects/comfort-cove',
-    isWorking: false,
+    isWorking: true,
   },
 ];
 
