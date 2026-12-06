@@ -1,0 +1,50 @@
+---
+title: 'FundLedger'
+description: 'Mutual fund transfer agency book of record in PostgreSQL 16 (PL/pgSQL, immutable audit triggers) exposed over REST, JSON-RPC 2.0 and SOAP 1.1 (WSDL/XSD).'
+image: '/project/fundledger.png'
+technologies:
+  - 'Python'
+  - 'FastAPI'
+  - 'PostgreSQL 16'
+  - 'PL/pgSQL'
+  - 'Alembic'
+  - 'REST'
+  - 'JSON-RPC 2.0'
+  - 'SOAP / WSDL / XSD'
+  - 'Docker'
+  - 'GitHub Actions'
+github: 'https://github.com/arpan-tanwar/fundledger'
+live: ''
+timeline: 'Dec 2026'
+role: 'Backend & Database Engineer'
+status: 'completed'
+featured: true
+challenges:
+  - 'Preventing deadlocks and race conditions across concurrent opposite-direction fund switches and boundary redemptions.'
+  - 'Enforcing identical business rules, decimal precision and idempotency across REST, JSON-RPC 2.0 and SOAP 1.1 (WSDL/XSD).'
+  - 'Hardening XML/SOAP parsing against XXE and billion-laughs payloads while preserving strict auth-first request ordering.'
+learnings:
+  - 'Deterministic row locking (ORDER BY fund_id FOR UPDATE) plus transaction-level advisory locks eliminate deadlocks under contention.'
+  - 'PostgreSQL NUMERIC(18,6), PL/pgSQL triggers and append-only audit tables keep financial state verifiable without floating-point drift.'
+  - 'Real EXPLAIN ANALYZE profiling against synthetic volume catches sequential-scan bottlenecks early.'
+isPublished: true
+---
+
+## Overview
+
+**FundLedger** models a mutual fund transfer agency (TA) book of record: it processes purchases, redemptions, and switches, allots units at the applicable daily NAV on Ontario/TSX business days (`America/Toronto` 16:00 cutoff), settles cash at `T+1` via PL/pgSQL end-of-day batching, reinvests dividends (DRIP), and records every state transition in an immutable audit trail.
+
+A single `LedgerService` core serves three protocols simultaneously—**REST** (`/api/v1/*`), **JSON-RPC 2.0** (`/rpc`, including batches and notifications), and **SOAP 1.1** (`/soap?wsdl` with XSD validation)—mirroring real enterprise estates consumed by web portals, partner integrations, and legacy back-office systems.
+
+## Key Engineering Highlights
+
+- **Exact Financial Arithmetic & Schema:** Every monetary and unit column uses PostgreSQL `NUMERIC(18,6)` with explicit `Decimal` rounding rules (no floating-point types anywhere in the stack).
+- **Zero-Deadlock Concurrency Control:** Multi-leg switches acquire locks in a fixed order (`investor FOR SHARE` → `funds` → `holdings ORDER BY fund_id FOR UPDATE`) and serialize matching idempotency keys via PostgreSQL advisory locks. Verified with 72 concurrent opposite-direction switches (0 deadlocks) and 80 parallel boundary redemptions.
+- **PL/pgSQL Procedures & Immutable Audit Logs:** End-of-day settlement (`settle_pending_transactions`) and DRIP distribution (`distribute_fund_dividend`) run atomically in PL/pgSQL, while triggers log `holdings` and `transactions` mutations to an append-only `audit_logs` table that blocks `UPDATE`, `DELETE`, and `TRUNCATE`.
+- **Security & Request Ordering:** Every gateway authenticates (`X-API-Key` and/or HMAC-SHA256) *before* checking `Content-Type` (`415`), enforcing streaming `1 MiB` body bounds (`413`), or parsing XML/JSON. SOAP parsing uses `defusedxml` + `lxml` XSD validation with DTDs/external entities disabled.
+- **Query Performance & Operations:** Composite B-tree indexes cut investor history queries from **25.3 ms → 0.070 ms** and latest-NAV lookups from **4.6 ms → 0.015 ms** on 250k+ rows. Includes a production-style on-call `RUNBOOK.md` and a Progress OpenEdge ABL-to-PostgreSQL architectural guide.
+
+## Verification & CI
+
+- **649 passing automated tests** (95% coverage) against PostgreSQL 16, `ruff` + `mypy --strict` clean, and Docker Compose healthchecked builds.
+- **GitHub Actions CI** running PostgreSQL 16 integration tests, **CodeQL**, **Trivy**, **`pip-audit`**, and a live Docker container smoke test.
